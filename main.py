@@ -14,13 +14,17 @@ text on every run and makes no network requests.
 
 import os
 
-ENTRY = (
+# The entry text itself. Gate: the competition accepts 1-800 UTF-8
+# characters, so ENTRY_TEXT must stay inside that window; main()
+# asserts the length before writing, and any wording change must
+# re-check it. The text ends with the price call, range, confidence.
+ENTRY_TEXT = (
     "Bitcoin trades near $47,000 on 7 Dec, up from a $40,953 weekend low "
     "on 5 Dec \u2014 its lowest since January 2024. The washout was violent: "
     "US spot ETFs lost $1.8bn in the week to 4 Dec, $1.54bn of it from "
     "BlackRock's IBIT alone, after a record $6.2bn November outflow; $3bn "
     "of positions were liquidated, 77% longs. The bounce is real but thin: "
-    "it ran on short-covering and dip-buying \u2014 2 Dec was the week's only "
+    "short-covering and dip-buying, no fresh money yet \u2014 2 Dec was the week's only "
     "ETF inflow day, $190m \u2014 while exchange balances rose 36,746 BTC to "
     "2.66m, so supply still sits on exchanges. Into Christmas, forced "
     "selling looks exhausted and tax-loss selling fades, but no fresh ETF "
@@ -33,7 +37,7 @@ ENTRY = (
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    text = ENTRY.strip()
+    text = ENTRY_TEXT.strip()
     assert 1 <= len(text) <= 800, f"entry is {len(text)} chars, gate is 1-800"
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text + "\n")
